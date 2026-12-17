@@ -141,6 +141,11 @@ export async function takeQuota(request, env, voice = 0) {
   const day = new Date().toISOString().slice(0, 10);
   const ip = request.headers.get('cf-connecting-ip') || 'unknown';
   const stub = env.COUNTER.get(env.COUNTER.idFromName('imports'));
+  if (voice === 'mail') {
+    const limits = { kind: 'mail', amount: 1, total: Number(env.MAIL_DAILY) || 90, perIp: Number(env.MAIL_PER_IP) || 10 };
+    const r = await (await stub.fetch('https://counter/take', { method: 'POST', body: JSON.stringify({ day, ip, ...limits }) })).json();
+    return r.ok ? null : 'Too many emails today. Try again tomorrow.';
+  }
   if (voice === 'signup') {
     const limits = { kind: 'acct', amount: 1, total: Number(env.SIGNUP_DAILY) || 200, perIp: Number(env.SIGNUP_PER_IP) || 10 };
     const r = await (await stub.fetch('https://counter/take', { method: 'POST', body: JSON.stringify({ day, ip, ...limits }) })).json();
@@ -241,7 +246,7 @@ export default {
     }
 
     if (url.pathname === '/account' || url.pathname.startsWith('/account/')) {
-      const r = await accountRoute(request, env, url.pathname, () => takeQuota(request, env, 'signup'));
+      const r = await accountRoute(request, env, url.pathname, kind => takeQuota(request, env, kind));
       if (r) return json(r.body, r.status, { ...headers, 'cache-control': 'no-store' });
     }
 
