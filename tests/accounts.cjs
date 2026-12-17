@@ -17,6 +17,10 @@ const { pathToFileURL } = require('node:url');
   const req = origin => new Request('https://p.dev/account/login/options', { method: 'POST', headers: origin ? { origin } : {} });
   assert.deepEqual(acc.relyingParty(req('https://elenabli.github.io'), env), { origin: 'https://elenabli.github.io', rpID: 'elenabli.github.io' });
   assert.equal(acc.relyingParty(req('http://localhost:4173'), env).rpID, 'localhost');
+  const live = { ALLOWED_ORIGINS: 'https://cuerehearsal.app,https://www.cuerehearsal.app,https://elenabli.github.io' };
+  assert.deepEqual(acc.relyingParty(req('https://cuerehearsal.app'), live), { origin: 'https://cuerehearsal.app', rpID: 'cuerehearsal.app' });
+  assert.equal(acc.relyingParty(req('https://elenabli.github.io'), live).rpID, 'elenabli.github.io', 'the old address keeps its passkeys');
+  assert.throws(() => acc.relyingParty(req('https://cuerehearsal.app.evil.example'), live), /only from the Cue app/);
   assert.throws(() => acc.relyingParty(req('https://evil.example'), env), /only from the Cue app/);
   assert.throws(() => acc.relyingParty(req(''), env), /only from the Cue app/);
 

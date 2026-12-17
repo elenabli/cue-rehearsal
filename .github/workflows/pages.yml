@@ -1,6 +1,6 @@
 name: Deploy to GitHub Pages
 
-# Runs the tests, then publishes dist/ to https://elenabli.github.io/cue-rehearsal/
+# Runs the tests, then publishes dist/ to https://cuerehearsal.app/ (custom domain set in Settings → Pages)
 on:
   push:
     branches: [main]

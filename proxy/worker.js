@@ -71,7 +71,7 @@ const SCHEMA = {
 
 function cors(request, env) {
   const origin = request.headers.get('origin') || '';
-  const allowed = (env.ALLOWED_ORIGINS || 'https://elenabli.github.io').split(',').map(s => s.trim());
+  const allowed = (env.ALLOWED_ORIGINS || 'https://cuerehearsal.app').split(',').map(s => s.trim());
   return {
     'access-control-allow-origin': allowed.includes(origin) ? origin : allowed[0],
     'access-control-allow-methods': 'GET, POST, OPTIONS',

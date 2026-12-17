@@ -6,7 +6,7 @@ I built Cue quickly with AI coding tools, as an experiment in turning an idea in
 
 ## Try it online
 
-[Open Cue](https://elenabli.github.io/cue-rehearsal/) to try the app in your browser. No cloning or local setup is required. On iPhone, open it in Safari and choose **Share → Add to Home Screen** to install it. On Android, open it in Chrome and tap **Install** (or **⋮ → Install app**).
+[Open Cue](https://cuerehearsal.app/) to try the app in your browser. No cloning or local setup is required. On iPhone, open it in Safari and choose **Share → Add to Home Screen** to install it. On Android, open it in Chrome and tap **Install** (or **⋮ → Install app**).
 
 You can start with the included demo scene or import your own play. Each visitor’s scripts and progress stay in their own browser.
 

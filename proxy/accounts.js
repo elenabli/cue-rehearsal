@@ -63,7 +63,7 @@ export function codeMail(code, lang, purpose) {
 // Which page is asking, and the passkey "site" (rpID) it belongs to. Only Cue's own pages may use accounts.
 export function relyingParty(request, env) {
   const origin = request.headers.get('origin') || '';
-  const allowed = (env.ALLOWED_ORIGINS || 'https://elenabli.github.io').split(',').map(s => s.trim());
+  const allowed = (env.ALLOWED_ORIGINS || 'https://cuerehearsal.app').split(',').map(s => s.trim());
   if (!allowed.includes(origin)) throw new Error('Accounts work only from the Cue app.');
   return { origin, rpID: new URL(origin).hostname };
 }

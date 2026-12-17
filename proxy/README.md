@@ -1,6 +1,6 @@
 # Cue proxy
 
-A small Cloudflare Worker that holds Cue's AI keys, so the app (a static site on GitHub Pages) never sees them. It does only Cue's own jobs. Anyone using Cue may send up to `PER_IP_LIMIT` requests a day, with `DAILY_LIMIT` a day in total (see `wrangler.toml`); a long play is read in up to 6 parts at once, one request each, so 30 is about 5 plays; an invite code skips both. It stores no plays, only today's counts and accounts.
+A small Cloudflare Worker that holds Cue's AI keys, so the app (a static site on GitHub Pages at cuerehearsal.app) never sees them. It does only Cue's own jobs. Anyone using Cue may send up to `PER_IP_LIMIT` requests a day, with `DAILY_LIMIT` a day in total (see `wrangler.toml`); a long play is read in up to 6 parts at once, one request each, so 30 is about 5 plays; an invite code skips both. It stores no plays, only today's counts and accounts.
 
 | Path | What it does |
 | --- | --- |
@@ -26,7 +26,7 @@ A small Cloudflare Worker that holds Cue's AI keys, so the app (a static site on
    - `GOOGLE_TTS_KEY`: a Google Cloud key limited to Cloud Text-to-Speech (for character voices; optional)
    - `INVITE_CODES`: any word you make up, for example `curtain-call` (several codes: separate with commas). A code skips the daily limits.
 4. **Deploy.** Actions → **Deploy the AI proxy** → Run workflow (it also runs by itself when `proxy/` changes on main). The log of the "Deploy" step shows the address, like `https://cue-proxy.your-name.workers.dev`.
-5. **Try it.** Open `https://elenabli.github.io/cue-rehearsal/ai-test.html`, paste the address and your invite code, press **Check the proxy**, then choose a play and **Read the play**.
+5. **Try it.** Open `https://cuerehearsal.app/ai-test.html`, paste the address and your invite code, press **Check the proxy**, then choose a play and **Read the play**.
 
 To change a key later, update the GitHub secret and run the workflow again.
 
@@ -40,7 +40,7 @@ The proxy is public within its daily limits, and it always uses Sonnet whatever 
 
 ## Accounts
 
-Each account is its own Durable Object (SQLite, free plan) named `user:<id>`, holding the name, its passkeys and hashed sessions; one more object holds sign-in challenges for five minutes. Passkeys are checked with [@simplewebauthn/server](https://simplewebauthn.dev); no password is stored. A passkey belongs to the page's address, so accounts made at `elenabli.github.io` work only there (and `localhost` for testing). Nothing to set up: the deploy creates the storage.
+Each account is its own Durable Object (SQLite, free plan) named `user:<id>`, holding the name, its passkeys and hashed sessions; one more object holds sign-in challenges for five minutes. Passkeys are checked with [@simplewebauthn/server](https://simplewebauthn.dev); no password is stored. A passkey belongs to the page's address: passkeys made at `cuerehearsal.app` work only there, and older ones made at `elenabli.github.io` only there (`localhost` for testing). One account can hold passkeys for both; to add one on the new address, use "Lost your passkey?" with the backup email. Nothing to set up: the deploy creates the storage.
 
 
 ### Backup email (optional)
