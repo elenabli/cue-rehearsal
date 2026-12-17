@@ -16,6 +16,9 @@ VOICE_PER_IP_CHARS = "100000"
 # New accounts per day: in total, and per address.
 SIGNUP_DAILY = "200"
 SIGNUP_PER_IP = "10"
+# Code emails (backup email and sign-in codes) per day: in total, and per address. Resend's free plan sends 100 a day.
+MAIL_DAILY = "90"
+MAIL_PER_IP = "10"
 
 [[durable_objects.bindings]]
 name = "COUNTER"
@@ -38,3 +41,5 @@ new_sqlite_classes = ["Account"]
 #   ANTHROPIC_API_KEY  key from console.anthropic.com
 #   INVITE_CODES       comma-separated codes that skip the daily limits
 #   GOOGLE_TTS_KEY     Google Cloud key limited to the Text-to-Speech API
+#   RESEND_API_KEY     key from resend.com, for code emails (backup email); optional
+#   MAIL_FROM          sender for those emails, on a domain verified in Resend, e.g. "Cue <codes@your-domain.com>"

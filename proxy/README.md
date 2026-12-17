@@ -9,7 +9,10 @@ A small Cloudflare Worker that holds Cue's AI keys, so the app (a static site on
 | `POST /speak` | `{voice, text}` → one partner line as MP3, made by Google Cloud Text-to-Speech. Counts letters per day (`VOICE_PER_IP_CHARS`, `VOICE_DAILY_CHARS`); the app keeps each line on the phone, so it is made only once |
 | `POST /account/register/options`, `/account/register/verify` | Create an account: `{name}` → passkey options; then the phone's passkey → `{token, name}`. At most `SIGNUP_PER_IP` new accounts per address a day |
 | `POST /account/login/options`, `/account/login/verify` | Sign in with any Cue passkey on the device → `{token, name}` |
-| `GET /account`, `POST /account/logout` | With `Authorization: Bearer <token>`: the profile `{name, joined}`; sign out ends that session |
+| `GET /account`, `POST /account/logout` | With `Authorization: Bearer <token>`: the profile `{name, joined, email, pendingEmail}`; sign out ends that session |
+| `POST /account/email`, `/account/email/confirm`, `/account/email/remove` | Signed in: `{email, lang}` sends a 6-digit code to that address; `{code}` makes it the account's backup email; remove forgets it. One account per email |
+| `POST /account/recover`, `/account/recover/options` | Lost passkey: `{email, lang}` sends a sign-in code if the email belongs to an account (same answer either way); `{email, code}` → passkey options for that account, and `/account/register/verify` then adds the new passkey and signs in |
+| `POST /account/delete` | Signed in: erases the account's name, passkeys, sessions and backup email |
 | `POST /import` | `{lines: [...], start?, part?, of?, names?}` (one part of a play, at most 60,000 letters) → Claude Sonnet labels each line (scene, speech, direction, skip) and lists the cast; the answer streams back to the app, which rebuilds the play from its own lines (`dist/ai-import.js`) |
 
 ## Setup (once)
@@ -37,5 +40,18 @@ The proxy is public within its daily limits, and it always uses Sonnet whatever 
 
 ## Accounts
 
-Each account is its own Durable Object (SQLite, free plan) named `user:<id>`, holding the name, its passkeys and hashed sessions; one more object holds sign-in challenges for five minutes. Passkeys are checked with [@simplewebauthn/server](https://simplewebauthn.dev); no password or email is stored. A passkey belongs to the page's address, so accounts made at `elenabli.github.io` work only there (and `localhost` for testing). Nothing to set up: the deploy creates the storage.
+Each account is its own Durable Object (SQLite, free plan) named `user:<id>`, holding the name, its passkeys and hashed sessions; one more object holds sign-in challenges for five minutes. Passkeys are checked with [@simplewebauthn/server](https://simplewebauthn.dev); no password is stored. A passkey belongs to the page's address, so accounts made at `elenabli.github.io` work only there (and `localhost` for testing). Nothing to set up: the deploy creates the storage.
 
+
+### Backup email (optional)
+
+People can add an email to their account, so a lost phone or passkey doesn't lose the account: Cue emails a 6-digit code (valid 15 minutes, 5 tries, one email a minute), and Face ID then makes a new passkey for the same account. Each address has its own object `email:<sha256 of the address>` that knows only which account it belongs to. At most `MAIL_PER_IP` emails per address a day and `MAIL_DAILY` in total.
+
+Emails go through [Resend](https://resend.com) (free: 3,000 a month, 100 a day). Resend sends to anyone only from a domain you own, so this needs a domain (about $10 a year, for example from Cloudflare Registrar):
+
+1. Sign up at resend.com, add your domain under Domains and add the DNS records it shows (one click if the domain is on Cloudflare). Wait until it says Verified.
+2. API Keys → Create API key with "Sending access". Copy it.
+3. In this repository's Actions secrets add `RESEND_API_KEY` (the key) and `MAIL_FROM`, for example `Cue <codes@your-domain.com>`.
+4. Run **Deploy the AI proxy** again.
+
+Until then the app shows "Email isn't set up on Cue's server yet." when someone tries to add an email.
