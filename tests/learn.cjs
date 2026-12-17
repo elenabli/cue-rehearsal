@@ -44,4 +44,14 @@ get('reader-back').onclick();assert.equal(run('reading'),false);get('read-scene'
 get('reader-lines').children[1].children[0].onclick();get('reader-lines').children[1].children.find(c=>c.textContent==='Learn by heart').onclick();
 assert.equal(run('learning'),true);assert.equal(run('picking.at'),1);assert.equal(get('learn-go').disabled,false);
 pieces()[2].onclick();assert.equal(run('picking.from'),2,'A first tap starts a new piece');get('learn-go').onclick();assert.equal(run('snip.text'),'Уйти или остаться.');
-console.log('Learn by heart passed: pieces chosen, heard then from memory, repeats counted, card on Home, bar at the bottom, pause returns to the view.');
+// Several scenes: the Learn by heart view has a scene picker at the top with only her scenes; picking one shows its lines at once.
+get('reader-back').onclick();
+get('script-input').value='СЦЕНА 1\nБОРИС: Ну что?\nАННА: Я не знаю.\nСЦЕНА 2\nБОРИС: Один.\nСЦЕНА 3\nБОРИС: Пришла?\nАННА: Пришла. Вот и я.\nАННА: И ещё раз.';get('save-script').onclick();
+run('data.activeScene=1;data.script=data.scenes[1].script;lines=sceneLines(data.scenes[1])');
+get('learn-open').onclick();assert.equal(run('data.activeScene'),0,'A scene without her lines is skipped when it opens');
+assert.equal(get('learn-scene-wrap').hidden,false,'Scene picker shown');assert.equal(get('reader-title').hidden,true);
+assert.equal(get('learn-scene').children.length,2,'Only scenes with her lines');assert.match(get('learn-scene').children[1].textContent,/2 lines/);
+get('learn-scene').onchange({target:{value:'2'}});assert.equal(run('data.activeScene'),2);assert.equal(run('reading&&learning'),true,'Still in Learn by heart');
+assert.equal(get('reader-lines').children.length,2,'Her two lines in scene 3');assert.equal(get('learn-go').disabled,true,'Nothing chosen in the new scene');
+get('reader-back').onclick();get('read-scene').onclick();assert.equal(get('learn-scene-wrap').hidden,true,'Plain reading view keeps the title');assert.equal(get('reader-title').hidden,false);
+console.log('Learn by heart passed: pieces chosen, heard then from memory, repeats counted, card on Home, bar at the bottom, pause returns to the view, scene picker at the top.');
