@@ -106,6 +106,7 @@
   'Done':'Готово',
   'PLAY':'ПЬЕСА',
   'Scenes':'Сцены',
+  'Scene':'Сцена',
   'Your lines show as blanks':'Ваши реплики показаны пропусками',
   'Type my lines instead of speaking':'Печатать реплики вместо того, чтобы говорить',
   'Shows a box for typing your line on your turn, for when the mic can’t hear you.':'Показывает поле для ввода реплики, когда микрофон вас не слышит.',
