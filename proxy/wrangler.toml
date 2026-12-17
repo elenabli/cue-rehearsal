@@ -4,8 +4,9 @@ compatibility_date = "2026-11-01"
 workers_dev = true
 
 [vars]
-# Pages allowed to call the proxy (comma-separated).
-ALLOWED_ORIGINS = "https://elenabli.github.io,http://localhost:4173,http://127.0.0.1:4173"
+# Pages allowed to call the proxy (comma-separated). The app lives at cuerehearsal.app;
+# the old github.io address stays allowed so accounts made there keep working.
+ALLOWED_ORIGINS = "https://cuerehearsal.app,https://www.cuerehearsal.app,https://elenabli.github.io,http://localhost:4173,http://127.0.0.1:4173"
 # Requests allowed per day without an invite code: in total, and per address.
 # A long play is read in up to 6 parts, one request each (about 5 plays per address).
 DAILY_LIMIT = "120"
