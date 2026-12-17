@@ -246,3 +246,8 @@ body.learning .reader{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
 @media(max-width:420px){aside{padding-left:12px;padding-right:8px}.nav,.nav.active{padding:0 5px;font-size:13px}.mobile-help{width:34px;margin-left:0}.aside-main .account-button{margin-left:2px;padding:5px 8px}}
 @media(max-width:370px){.brand{font-size:20px;letter-spacing:-1px}.nav,.nav.active{padding:0 4px;font-size:12.5px}.mobile-help{width:30px}}
 .cast-questions{border-top:1px solid var(--cd0d0cd);margin-top:14px;padding-top:6px}.cast-question{margin-top:8px}.cast-question p{margin:6px 0;font-weight:550}.cast-question .button{margin:0 8px 8px 0}
+/* Ready scenes on the Script page */
+.starter{margin:26px 0 6px}.starter h2{font-size:20px;margin:0 0 4px}.starter .starter-note{font-size:14px;line-height:1.5;color:var(--muted);margin:0 0 6px}
+.starter-lang{font:600 13px 'Golos Text',sans-serif;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:16px 0 6px}
+.starter-plays{margin-bottom:0}.starter-open{align-items:center}.starter-text{display:flex;flex-direction:column;gap:3px;min-width:0}
+.starter-meta{font-size:13px;line-height:1.4;color:var(--muted)}#starter-message{font-size:14px;color:var(--muted);margin:8px 0 0}#starter-message:empty{display:none}
