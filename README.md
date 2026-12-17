@@ -39,6 +39,12 @@ If the browser requires a tap to start listening, use **Speak**. If listening se
 
 On the first visit Home shows one card: **Add my play** opens Script, **Try a demo scene** keeps the short demo. Cue follows the phone's light or dark setting; the yellow marker stays the same in both. Opening Cue shows a short launch screen with the word “cue” and the marker sweep (iPhone Home Screen launch images live in `dist/splash/`).
 
+## Ready scenes
+
+Script → Ready scenes has classic plays to rehearse without importing anything: Chekhov (*Предложение*, *Медведь*, *Чайка*, act 4), Pushkin (*Моцарт и Сальери*), Ostrovsky (*Гроза*, act 1 scene 7) and Shakespeare (*Romeo and Juliet* 2.2, *Hamlet* 3.1, *Macbeth* 1.7, *Julius Caesar* 4.3). Tapping one copies it into Your plays and opens it.
+
+All texts are in the public domain. Russian plays come from [RusDraCor](https://github.com/dracor-org/rusdracor) (CC0); Shakespeare from the Moby Shakespeare XML by Jon Bosak (public domain). `tools/starter/build.py` rebuilds `dist/starter.js` and `dist/starter/*.json` from those sources.
+
 ## Hands-free (phone in your pocket)
 
 Turn on **Hands-free** before you start to rehearse with the phone in your pocket, for example on a walk. Sounds tell you what happened, so you never need to look:
